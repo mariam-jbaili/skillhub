@@ -1,38 +1,65 @@
-# SkillHub — Starter Docker
+# SkillHub – Rapport d'avancement
 
-Environnement de développement PHP 8.4 (Apache), MySQL 8.0 et phpMyAdmin.
+## 1. Configuration de la base de données
 
-## Prérequis
+J'ai commencé par mettre en place la base de données MySQL `skillhub_db`.
 
-- Docker et Docker Compose
+J'ai créé le fichier `schema.sql` pour définir la structure de la table `formations`, avec les différents champs nécessaires :
 
-## Démarrage
+- Identifiant de la formation.
+- Intitulé et description.
+- Catégorie et formateur.
+- Niveau de difficulté.
+- Durée et prix.
+- Date de début.
+- Nombre de places.
+- Image et statut.
 
-1. Copier `.env.example` vers `.env` si ce dernier est absent.
-2. Modifier le mot de passe MySQL dans `.env`.
-3. Démarrer les services : `docker compose up -d`.
-4. Installer le pilote PDO MySQL :
+J'ai également défini les types de données et les contraintes nécessaires, notamment `PRIMARY KEY`, `AUTO_INCREMENT`, `NOT NULL` et `ENUM`.
 
-   ```bash
-   docker compose exec php docker-php-ext-install pdo_mysql
-   docker compose restart php
-   ```
+## 2. Insertion des données de test
 
-   Cette installation est à refaire si le conteneur PHP est recréé. Pour une installation reproductible, utiliser un Dockerfile dans une évolution du projet.
+J'ai préparé le fichier `seed.sql` contenant 10 formations avec des informations différentes afin de disposer de données pour tester l'application.
 
-## Accès
+## 3. Connexion à la base de données avec PHP
 
-- PHP : http://localhost:8000
-- phpMyAdmin : http://localhost:8081 (utilisateur `root`, mot de passe défini dans `.env`)
-- MySQL depuis la machine hôte : `127.0.0.1:3307`
-- MySQL depuis PHP : `mysql:3306` (nom du service Docker, pas localhost).
+J'ai commencé la configuration de la connexion entre PHP et MySQL en utilisant PDO.
 
-## Développement
+Le fichier `config/database.php` contient les paramètres de connexion et la gestion des erreurs avec les exceptions PDO.
 
-Placer les fichiers PHP dans `src/`. Créer la structure et les données de test de la base selon le brief. Ne pas versionner `.env` ni les identifiants réels.
+## 4. Affichage des formations (Read)
 
-## Arrêt
+J'ai commencé à développer la page principale `index.php`.
 
-`docker compose down` arrête les services et conserve les données MySQL.
+Cette page permet de :
 
-Attention : `docker compose down -v` supprime également les données du volume.
+- Récupérer les formations depuis la base de données avec une requête SQL `SELECT`.
+- Utiliser `fetchAll(PDO::FETCH_ASSOC)` pour récupérer les résultats.
+- Afficher les formations dans un tableau HTML.
+- Utiliser `htmlspecialchars()` pour sécuriser l'affichage des données.
+
+## 5. Préparation de l'ajout des formations (Create)
+
+J'ai créé un formulaire HTML dans `create.php` contenant les champs nécessaires pour saisir les informations d'une formation.
+
+J'ai également commencé à préparer la réception des données avec la méthode POST dans `store.php`.
+
+## 6. Organisation des fichiers CRUD
+
+J'ai préparé les fichiers nécessaires aux opérations CRUD :
+
+- `create.php` : formulaire d'ajout.
+- `store.php` : traitement de l'ajout.
+- `edit.php` : formulaire de modification.
+- `update.php` : traitement de la modification.
+- `delete.php` : suppression.
+
+Les opérations de modification et de suppression restent à développer.
+
+## 7. Prochaines étapes
+
+- Finaliser et tester la connexion PDO.
+- Finaliser l'ajout des formations avec INSERT.
+- Développer les fonctionnalités Update et Delete.
+- Tester les différentes opérations CRUD.
+- Améliorer l'affichage et la validation des formulaires.
